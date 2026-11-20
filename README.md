@@ -9,6 +9,7 @@ Updated automatically as new DuckDB versions are released.
 
 # Table of Contents
 
+- [v2.0.1 - DuckDB v2.0.1 Bugfix Release](#v201)
 - [v2.0.0 - DuckDB v2.0.0 "Cyanoptera"](#v200)
 - [v1.5.6 - DuckDB v1.5.6 Bugfix Release](#v156)
 - [v1.5.5 - DuckDB v1.5.5 Bugfix Release](#v155)
@@ -74,6 +75,84 @@ Updated automatically as new DuckDB versions are released.
 - [v0.1.2 - 0.1.2 Preview Release](#v012)
 - [v0.1.1 - 0.1.1 Preview Release](#v011)
 - [v0.1.0 - 0.1.0 Preview Release](#v010)
+
+---
+
+# v2.0.1 - DuckDB v2.0.1 Bugfix Release <a id="v201"></a>
+
+*Released on 2026-11-20*
+
+[View on GitHub](https://github.com/duckdb/duckdb/releases/tag/v2.0.1)
+
+This is a bug fix release for various issues discovered after we released v2.0.0.
+
+Please also refer to the announcement blog post: https://duckdb.org/2026/11/20/announcing-duckdb-201.html
+
+## What's Changed
+* Merge Rust extension CI groups by [@smvv](https://github.com/smvv) in https://github.com/duckdb/duckdb/pull/27600
+* Print the profiler's trailing blank line through the renderer's print sink by [@h4nsmuller](https://github.com/h4nsmuller) in https://github.com/duckdb/duckdb/pull/27604
+* Fix StagedUpload.yml by [@lnkuiper](https://github.com/lnkuiper) in https://github.com/duckdb/duckdb/pull/27610
+* Fix StagedUpload.yml by [@lnkuiper](https://github.com/lnkuiper) in https://github.com/duckdb/duckdb/pull/27612
+* Run more release checks on non-main branch by [@smvv](https://github.com/smvv) in https://github.com/duckdb/duckdb/pull/27548
+* Fix appending chunks larger than the vector size that need a cast by [@iremcaginyurtturk](https://github.com/iremcaginyurtturk) in https://github.com/duckdb/duckdb/pull/27665
+* Backport labeled fixes to v2.0-cyanoptera by [@smvv](https://github.com/smvv) in https://github.com/duckdb/duckdb/pull/27684
+* Compare ANY and ALL of ARRAY(SELECT ...) against the elements of the list by [@Robinho-MR](https://github.com/Robinho-MR) in https://github.com/duckdb/duckdb/pull/27781
+* Parquet writer: keep a column's min/max in RETURN_STATS when a row group holds only NULLs for it by [@h4nsmuller](https://github.com/h4nsmuller) in https://github.com/duckdb/duckdb/pull/27875
+* Add casts from TIMESTAMPTZ_NS to TIMESTAMP by [@kdmodii](https://github.com/kdmodii) in https://github.com/duckdb/duckdb/pull/27928
+* Add a parquet_can_have_nan setting as the default for the can_have_nan option by [@kdmodii](https://github.com/kdmodii) in https://github.com/duckdb/duckdb/pull/27969
+* [v2.0-cyanoptera] Backport labeled fixes through [#27935](https://github.com/duckdb/duckdb/issues/27935) by [@smvv](https://github.com/smvv) in https://github.com/duckdb/duckdb/pull/27965
+* [AUTOMATED_EDIT] Add v2.0.1 to version_map.json by [@maiadegraaf](https://github.com/maiadegraaf) in https://github.com/duckdb/duckdb/pull/28020
+* [v2.0-cyanoptera] Backport merged labeled fixes by [@Robinho-MR](https://github.com/Robinho-MR) in https://github.com/duckdb/duckdb/pull/28072
+* Treat error() as non-volatile when deciding duplicate elimination in decorrelation by [@EtgarDev](https://github.com/EtgarDev) in https://github.com/duckdb/duckdb/pull/28125
+* Cyanoptera revert unmerged by [@carlopi](https://github.com/carlopi) in https://github.com/duckdb/duckdb/pull/28247
+* [v2.0-cyanoptera] Backport [#28129](https://github.com/duckdb/duckdb/issues/28129): free a segment's buffer once its data is copied into a partial block by [@ywelsch](https://github.com/ywelsch) in https://github.com/duckdb/duckdb/pull/28139
+* [v2.0-cyanoptera] Backport merged labeled fixes (2) by [@Robinho-MR](https://github.com/Robinho-MR) in https://github.com/duckdb/duckdb/pull/28290
+* Keep the incoming join order as a candidate in greedy join ordering by [@DinosL](https://github.com/DinosL) in https://github.com/duckdb/duckdb/pull/28362
+* [v2.0-cyanoptera] Backport merged labeled fixes (3) by [@Robinho-MR](https://github.com/Robinho-MR) in https://github.com/duckdb/duckdb/pull/28396
+* Link Wasm extensions against vcpkg_installed/${VCPKG_TARGET_TRIPLET}, on cyanoptera by [@carlopi](https://github.com/carlopi) in https://github.com/duckdb/duckdb/pull/28545
+* Bump aws to c2f2568 (name + resolve callbacks for both resource types), on cyanoptera by [@carlopi](https://github.com/carlopi) in https://github.com/duckdb/duckdb/pull/28519
+* [Testing] Fix problems with error logging for certain error paths by [@Tishj](https://github.com/Tishj) in https://github.com/duckdb/duckdb/pull/28577
+* [v2.0-cyanoptera] Backport [#27943](https://github.com/duckdb/duckdb/issues/27943): size partitioned COPY batches from the written columns by [@Robinho-MR](https://github.com/Robinho-MR) in https://github.com/duckdb/duckdb/pull/28589
+* Look up the columns of a multi-file scan by name through an index when reading their statistics by [@h4nsmuller](https://github.com/h4nsmuller) in https://github.com/duckdb/duckdb/pull/28638
+* Update Postgres, MySQL and SQLite (2.0.1) by [@staticlibs](https://github.com/staticlibs) in https://github.com/duckdb/duckdb/pull/28575
+* [v2.0-cyanoptera] Bump avro to b7b157f50dd0 by [@autograaf](https://github.com/autograaf) in https://github.com/duckdb/duckdb/pull/28657
+* [v2.0-cyanoptera] Backport merged labeled fixes (4) by [@Robinho-MR](https://github.com/Robinho-MR) in https://github.com/duckdb/duckdb/pull/28602
+* Backport 28373 28427 by [@Tmonster](https://github.com/Tmonster) in https://github.com/duckdb/duckdb/pull/28733
+* bump iceberg and glue by [@Tmonster](https://github.com/Tmonster) in https://github.com/duckdb/duckdb/pull/28459
+* [v2.0-cyanoptera] Bump spatial by [@autograaf](https://github.com/autograaf) in https://github.com/duckdb/duckdb/pull/28644
+* chore: pin delta, unity_catalog and azure for the v2.0.1 patch release by [@benfleis](https://github.com/benfleis) in https://github.com/duckdb/duckdb/pull/28699
+* [v2.0-cyanoptera] Backport merged labeled fixes (5) by [@Robinho-MR](https://github.com/Robinho-MR) in https://github.com/duckdb/duckdb/pull/28710
+* [v2.0-cyanoptera] Bump vortex to 89091fc7 and enable it on Windows by [@autograaf](https://github.com/autograaf) in https://github.com/duckdb/duckdb/pull/28705
+* [Secrets] Redact the `refresh_info` in safe mode by [@Tishj](https://github.com/Tishj) in https://github.com/duckdb/duckdb/pull/28679
+* [v2.0-cyanoptera] Backport merged labeled fixes (6) by [@Robinho-MR](https://github.com/Robinho-MR) in https://github.com/duckdb/duckdb/pull/28746
+* reenable iceberg tests by [@Tmonster](https://github.com/Tmonster) in https://github.com/duckdb/duckdb/pull/28762
+* CREATE EXTENSION REPOSITORY <host>: the host names its repository ([#28719](https://github.com/duckdb/duckdb/issues/28719)) by [@carlopi](https://github.com/carlopi) in https://github.com/duckdb/duckdb/pull/28805
+* [v2.0] Backport Vortex build fix by [@lnkuiper](https://github.com/lnkuiper) in https://github.com/duckdb/duckdb/pull/28868
+* [v2.0] Bump httpfs for S3 throttling and per-file credentials by [@lnkuiper](https://github.com/lnkuiper) in https://github.com/duckdb/duckdb/pull/28863
+* [v2.0-cyanoptera] Backport merged labeled fixes (7) by [@Robinho-MR](https://github.com/Robinho-MR) in https://github.com/duckdb/duckdb/pull/28812
+* [v2.0-cyanoptera] Fix preparation and Summary runner selection by [@smvv](https://github.com/smvv) in https://github.com/duckdb/duckdb/pull/28919
+* Bump avro, remove wasm patch by [@carlopi](https://github.com/carlopi) in https://github.com/duckdb/duckdb/pull/28911
+* Bump aws, remove patches, fixup autoload, build for wasm, on cyanoptera by [@carlopi](https://github.com/carlopi) in https://github.com/duckdb/duckdb/pull/28854
+* List glue and legacy_parser among the default extensions, let glue autoload (backport [#28820](https://github.com/duckdb/duckdb/issues/28820)) by [@carlopi](https://github.com/carlopi) in https://github.com/duckdb/duckdb/pull/28918
+* Bump glue, remove patch, and enable for wasm, on cyanoptera by [@carlopi](https://github.com/carlopi) in https://github.com/duckdb/duckdb/pull/28855
+* Keep the loaded-copy extension test path under Windows MAX_PATH ([#28783](https://github.com/duckdb/duckdb/issues/28783)) by [@carlopi](https://github.com/carlopi) in https://github.com/duckdb/duckdb/pull/28921
+* Bump azure to bf93a0a by [@benomatic42](https://github.com/benomatic42) in https://github.com/duckdb/duckdb/pull/28816
+* [v2.0-cyanoptera] Bump Quack and remove upstreamed patch by [@sebastiaan-dev](https://github.com/sebastiaan-dev) in https://github.com/duckdb/duckdb/pull/28964
+* [v2.0-cyanoptera] Backport merged labeled fixes (8) by [@Robinho-MR](https://github.com/Robinho-MR) in https://github.com/duckdb/duckdb/pull/28978
+* bump glue by [@Tmonster](https://github.com/Tmonster) in https://github.com/duckdb/duckdb/pull/28980
+* chore: update Sirius loader revision by [@mbrobbel](https://github.com/mbrobbel) in https://github.com/duckdb/duckdb/pull/28835
+* Revert "Refuse CREATE SECRET when enable_external_access is false" by [@Robinho-MR](https://github.com/Robinho-MR) in https://github.com/duckdb/duckdb/pull/29007
+* Bump ducklake to latest v2.0-cyanoptera by [@autograaf](https://github.com/autograaf) in https://github.com/duckdb/duckdb/pull/28959
+* [v2.0] Preserve row mappings in runtime filters by [@lnkuiper](https://github.com/lnkuiper) in https://github.com/duckdb/duckdb/pull/29019
+* [v2.0-cyanoptera] Bump fts and iceberg by [@maiadegraaf](https://github.com/maiadegraaf) in https://github.com/duckdb/duckdb/pull/28975
+* [v2.0] Bump aws, remove patch, fix external resources naming by [@carlopi](https://github.com/carlopi) in https://github.com/duckdb/duckdb/pull/29026
+* [v2.0] Bump mysql to e04d8eef94c94e70c5d5663895610b1bb475d506 by [@carlopi](https://github.com/carlopi) in https://github.com/duckdb/duckdb/pull/29028
+* [v2.0] Bump aws by [@carlopi](https://github.com/carlopi) in https://github.com/duckdb/duckdb/pull/29046
+* [v2.0-cyanoptera] External resource type dotted ([#28996](https://github.com/duckdb/duckdb/issues/28996), with [#28749](https://github.com/duckdb/duckdb/issues/28749)) by [@Robinho-MR](https://github.com/Robinho-MR) in https://github.com/duckdb/duckdb/pull/29056
+* [v2.0-cyanoptera] Install LLVM 22 for the Windows ARM64 build by [@Robinho-MR](https://github.com/Robinho-MR) in https://github.com/duckdb/duckdb/pull/29064
+* [v2.0] Export only the entrypoint from C API loadable extensions by [@Robinho-MR](https://github.com/Robinho-MR) in https://github.com/duckdb/duckdb/pull/29057
+
+**Full Changelog**: https://github.com/duckdb/duckdb/compare/v2.0.0...v2.0.1
 
 ---
 
